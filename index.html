@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front end et back end</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161214);--ink:light-dark(#1d1416,#f2ebe7);--soft:light-dark(#5b4a4e,#c9bcbf);--wine:#6b1d2c;--fe:light-dark(#f8e9ec,#3a1820);--fei:light-dark(#6b1d2c,#f6c9d2);--be:light-dark(#e6eff2,#14272e);--bei:light-dark(#21495a,#b9dbe7);--api:#ffc93c;--line:light-dark(#e6dcdc,#3a2f31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:18px}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 12px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--wine);color:#fff;padding-bottom:clamp(28px,4vw,48px)}
+header .lede{font-size:18px;max-width:62ch;color:#f6d7dc;margin:14px 0 26px}
+.stage{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px;align-items:stretch}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+.scene{border-radius:16px;overflow:hidden;background:#3d2b2f;line-height:0}
+.scene svg{width:100%;height:auto;display:block}
+.panel{background:#fff;color:#1d1416;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dots button{width:44px;height:44px;border-radius:50%;border:2px solid #e3d6d8;background:#fff;color:#6b1d2c;font:600 16px Inter,sans-serif;cursor:pointer}
+.dots button[aria-current=step]{background:#6b1d2c;border-color:#6b1d2c;color:#fff}
+.who{font:600 13px Inter,sans-serif;color:#8a6a70;margin:0 0 2px}
+.blk{border-radius:12px;padding:12px 14px}
+.blk.r{background:#f8e9ec}
+.blk.w{background:#fff4d1}
+.blk p{margin:0}
+.nav{display:flex;gap:10px;margin-top:auto}
+.nav button{flex:1;min-height:44px;border-radius:10px;border:0;font:600 16px Inter,sans-serif;cursor:pointer}
+#prev{background:#efe6e7;color:#6b1d2c}
+#next{background:#6b1d2c;color:#fff}
+button:focus-visible{outline:3px solid var(--api);outline-offset:2px}
+figcaption{font-size:14px;color:#f6d7dc;margin-top:10px;line-height:1.5}
+.sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.sides{grid-template-columns:minmax(0,1fr)}}
+.side{border-radius:16px;padding:24px}
+.side.fe{background:var(--fe)}.side.fe h3{color:var(--fei)}
+.side.be{background:var(--be)}.side.be h3{color:var(--bei)}
+.side .tag{font-size:15px;color:var(--soft);margin:4px 0 14px}
+.side ul{margin:0 0 16px;padding-left:20px}
+.side li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips span{background:var(--bg);border-radius:999px;padding:4px 12px;font-size:14px}
+.api{background:var(--api);color:#2a1a00;border-radius:16px;padding:22px 24px;margin-top:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.api b{font:700 28px Rubik,sans-serif}
+@media(max-width:600px){.api{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font:600 14px Inter,sans-serif;color:var(--soft);padding:10px 12px;border-bottom:2px solid var(--ink)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.keys{grid-template-columns:minmax(0,1fr)}}
+.key{border-top:3px solid var(--ink);padding-top:14px}
+.key h3{margin-bottom:8px}
+.bug{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.bug div{border-radius:10px;padding:10px 12px;font-size:15px}
+.bug .f{background:var(--fe)}.bug .b{background:var(--be)}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){#tok{transition:transform .7s ease}#ring{transition:opacity .3s}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:400;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>Front end et back end</h1>
+<p class="lede">Un site web fonctionne comme un restaurant : il y a la salle que le client voit, et la cuisine qu'il ne voit jamais. Suivez une commande pas à pas pour comprendre qui fait quoi.</p>
+
+<div class="stage">
+<figure>
+<div class="scene">
+<svg viewBox="0 0 1000 500" role="img" aria-label="Coupe d'un restaurant : à gauche la salle, qui représente le front end, avec un client à table et un serveur ; au milieu le passe, qui représente l'API ; à droite la cuisine, qui représente le back end, avec un chef, un fourneau et un frigo qui représente la base de données.">
+<defs>
+<pattern id="tile" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#eef2f3"/><path d="M26 0V26H0" fill="none" stroke="#d2dbde" stroke-width="1.5"/></pattern>
+<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdd6da"/><stop offset="1" stop-color="#9eabb1"/></linearGradient>
+</defs>
+
+<rect width="480" height="500" fill="#7b2535"/>
+<polygon points="212,98 268,98 340,300 140,300" fill="#ffe7a3" opacity=".13"/>
+<rect y="290" width="480" height="90" fill="#62192a"/>
+<rect y="287" width="480" height="5" fill="#c98b4e"/>
+<rect y="380" width="480" height="120" fill="#b5763f"/>
+<path d="M0 412H480M0 446H480M0 478H480" stroke="#9c6234" stroke-width="2"/>
+<rect x="290" y="86" width="104" height="76" fill="#3c6e71" stroke="#d9a441" stroke-width="6"/>
+<path d="M293 159 L322 124 L342 142 L360 118 L391 159 Z" fill="#2a4f52"/>
+<circle cx="372" cy="108" r="8" fill="#f2c14e"/>
+<line x1="240" y1="0" x2="240" y2="70" stroke="#2a1a1c" stroke-width="2"/>
+<path d="M215 70 H265 L278 98 H202 Z" fill="#f2c14e"/>
+<path d="M240 70 H265 L278 98 H240 Z" fill="#d9a62f"/>
+
+<rect x="30" y="18" width="186" height="64" rx="8" fill="#5e1a28" opacity=".7"/>
+<text x="44" y="47" fill="#fff" font-family="Rubik,sans-serif" font-weight="700" font-size="26">La salle</text>
+<text x="44" y="70" fill="#f6d7dc" font-family="Inter,sans-serif" font-size="15">= le front end</text>
+
+<ellipse cx="225" cy="392" rx="112" ry="9" fill="#000" opacity=".22"/>
+<rect x="150" y="336" width="8" height="54" fill="#3b2416"/>
+<rect x="292" y="336" width="8" height="54" fill="#3b2416"/>
+<path d="M130 300 H320 L327 342 Q225 352 123 342 Z" fill="#fbfaf7"/>
+<path d="M260 300 H320 L327 342 Q290 348 262 346 Z" fill="#e7e2da"/>
+<rect x="130" y="297" width="190" height="5" fill="#fff"/>
+<rect x="160" y="266" width="30" height="34" rx="2" fill="#fff" stroke="#c9c2b8"/>
+<path d="M166 276H184M166 283H184M166 290H178" stroke="#a89f94" stroke-width="2"/>
+<rect x="286" y="276" width="8" height="22" rx="3" fill="#e8f1f2" opacity=".85"/>
+
+<ellipse cx="95" cy="392" rx="40" ry="6" fill="#000" opacity=".2"/>
+<rect x="50" y="226" width="10" height="164" rx="3" fill="#3b2416"/>
+<rect x="50" y="316" width="72" height="9" rx="2" fill="#4a2e1c"/>
+<rect x="56" y="325" width="6" height="64" fill="#3b2416"/>
+<rect x="112" y="325" width="6" height="64" fill="#3b2416"/>
+<rect x="88" y="306" width="48" height="13" rx="6" fill="#29313a"/>
+<rect x="124" y="310" width="12" height="76" rx="5" fill="#29313a"/>
+<rect x="120" y="382" width="24" height="8" rx="4" fill="#151a1f"/>
+<rect x="70" y="246" width="48" height="72" rx="15" fill="#2f6f73"/>
+<rect x="96" y="246" width="22" height="72" rx="11" fill="#285f62"/>
+<path d="M110 264 L150 286" stroke="#2f6f73" stroke-width="12" stroke-linecap="round"/>
+<circle cx="153" cy="288" r="6" fill="#d9a07a"/>
+<circle cx="94" cy="226" r="19" fill="#d9a07a"/>
+<path d="M75 224 A19 19 0 0 1 113 224 Q104 212 94 214 Q83 214 75 224Z" fill="#3a2418"/>
+
+<ellipse cx="380" cy="392" rx="36" ry="6" fill="#000" opacity=".22"/>
+<rect x="366" y="300" width="12" height="88" fill="#1f1a1b"/>
+<rect x="384" y="300" width="12" height="88" fill="#1f1a1b"/>
+<rect x="358" y="216" width="44" height="90" rx="13" fill="#f7f5f0"/>
+<path d="M358 232 Q380 252 402 232 V300 H358Z" fill="#1f1a1b"/>
+<rect x="360" y="290" width="40" height="62" rx="3" fill="#ffffff"/>
+<rect x="380" y="290" width="20" height="62" rx="3" fill="#e9e6df"/>
+<path d="M372 220 L380 226 L388 220 L388 230 L380 226 L372 230 Z" fill="#1f1a1b"/>
+<path d="M400 236 L420 266" stroke="#f7f5f0" stroke-width="11" stroke-linecap="round"/>
+<rect x="408" y="262" width="20" height="24" rx="2" fill="#fff" stroke="#c9c2b8"/>
+<circle cx="380" cy="196" r="19" fill="#c98a62"/>
+<path d="M361 194 A19 19 0 0 1 399 194 Q392 182 380 183 Q368 183 361 194Z" fill="#1f1a1b"/>
+
+<text x="110" y="456" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-weight="600" font-size="15">Le client</text>
+<text x="110" y="476" text-anchor="middle" fill="#fbe3d0" font-family="Inter,sans-serif" font-size="14">= l'utilisateur</text>
+<text x="380" y="456" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-weight="600" font-size="15">Le serveur</text>
+<text x="380" y="476" text-anchor="middle" fill="#fbe3d0" font-family="Inter,sans-serif" font-size="14">porte les messages</text>
+
+<rect x="520" width="480" height="500" fill="url(#tile)"/>
+<rect x="520" y="400" width="480" height="100" fill="#9fadb3"/>
+<path d="M520 432H1000M520 466H1000" stroke="#8e9ca2" stroke-width="2"/>
+<path d="M572 60 H752 L734 128 H590 Z" fill="#c3cdd1"/>
+<path d="M590 128 H734 L738 116 H586 Z" fill="#a9b5ba"/>
+<rect x="640" y="0" width="44" height="60" fill="#b6c1c6"/>
+
+<path d="M618 236 q-9 -12 0 -24 q9 -12 0 -24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+<path d="M640 232 q-9 -12 0 -24 q9 -12 0 -24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<rect x="556" y="292" width="198" height="10" rx="2" fill="#d5dde0"/>
+<rect x="560" y="302" width="190" height="98" fill="url(#steel)"/>
+<rect x="588" y="318" width="134" height="62" rx="4" fill="#8f9ca2"/>
+<rect x="608" y="326" width="94" height="5" rx="2" fill="#e3e8ea"/>
+<rect x="598" y="252" width="66" height="40" rx="4" fill="#5f6f76"/>
+<rect x="631" y="252" width="33" height="40" rx="4" fill="#53626a"/>
+<ellipse cx="631" cy="252" rx="35" ry="6" fill="#7a8a91"/>
+<rect x="588" y="260" width="12" height="6" rx="2" fill="#3e4a50"/>
+<rect x="662" y="260" width="12" height="6" rx="2" fill="#3e4a50"/>
+<ellipse cx="712" cy="289" rx="26" ry="6" fill="#3e4a50"/>
+<path d="M736 289 L760 282" stroke="#3e4a50" stroke-width="5" stroke-linecap="round"/>
+
+<ellipse cx="800" cy="402" rx="38" ry="6" fill="#000" opacity=".2"/>
+<rect x="784" y="318" width="13" height="82" fill="#3a3f44"/>
+<rect x="803" y="318" width="13" height="82" fill="#3a3f44"/>
+<rect x="776" y="224" width="48" height="98" rx="13" fill="#ffffff" stroke="#d2dade"/>
+<rect x="800" y="224" width="24" height="98" rx="11" fill="#eef2f3"/>
+<circle cx="806" cy="248" r="2.5" fill="#9aa7ad"/><circle cx="806" cy="266" r="2.5" fill="#9aa7ad"/><circle cx="806" cy="284" r="2.5" fill="#9aa7ad"/>
+<path d="M780 240 L760 268" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+<circle cx="758" cy="271" r="6" fill="#b8794f"/>
+<circle cx="800" cy="204" r="19" fill="#b8794f"/>
+<path d="M784 194 V178 Q768 170 777 157 Q786 145 800 151 Q814 145 823 157 Q832 170 816 178 V194 Z" fill="#fff" stroke="#d2dade" stroke-width="1.5"/>
+
+<rect x="868" y="138" width="104" height="264" rx="7" fill="#dfe7ea" stroke="#b7c3c8" stroke-width="2"/>
+<rect x="934" y="138" width="38" height="264" rx="7" fill="#d2dcdf"/>
+<path d="M868 230 H972" stroke="#b7c3c8" stroke-width="2"/>
+<rect x="950" y="160" width="6" height="52" rx="3" fill="#8d9aa0"/>
+<rect x="950" y="248" width="6" height="90" rx="3" fill="#8d9aa0"/>
+<text x="908" y="290" text-anchor="middle" fill="#21495a" font-family="Inter,sans-serif" font-weight="600" font-size="14">Base de</text>
+<text x="908" y="308" text-anchor="middle" fill="#21495a" font-family="Inter,sans-serif" font-weight="600" font-size="14">données</text>
+
+<text x="972" y="47" text-anchor="end" fill="#1d2a30" font-family="Rubik,sans-serif" font-weight="700" font-size="26">La cuisine</text>
+<text x="972" y="70" text-anchor="end" fill="#21495a" font-family="Inter,sans-serif" font-size="15">= le back end</text>
+<text x="800" y="456" text-anchor="middle" fill="#1d2a30" font-family="Inter,sans-serif" font-weight="600" font-size="15">Le chef</text>
+<text x="800" y="476" text-anchor="middle" fill="#21495a" font-family="Inter,sans-serif" font-size="14">= la logique métier</text>
+
+<rect x="480" y="0" width="40" height="190" fill="#3d2b2f"/>
+<rect x="480" y="262" width="40" height="238" fill="#3d2b2f"/>
+<rect x="466" y="252" width="68" height="10" rx="2" fill="#aab6bb"/>
+<rect x="488" y="190" width="24" height="7" fill="#e86b3a"/>
+<line x1="462" y1="0" x2="462" y2="138" stroke="#2a1a1c" stroke-width="2"/>
+<line x1="538" y1="0" x2="538" y2="138" stroke="#2a1a1c" stroke-width="2"/>
+<rect x="432" y="136" width="136" height="32" rx="5" fill="#ffc93c"/>
+<text x="500" y="157" text-anchor="middle" fill="#2a1a00" font-family="Inter,sans-serif" font-weight="600" font-size="15">Le passe = API</text>
+
+<rect id="ring" x="50" y="180" width="270" height="215" rx="16" fill="none" stroke="#ffc93c" stroke-width="4" stroke-dasharray="12 9"/>
+<g id="tok" style="transform:translate(215px,270px)">
+<circle r="28" fill="#ffc93c" opacity=".35"/>
+<g id="tk"><rect x="-14" y="-18" width="28" height="36" rx="2" fill="#fffbe6" stroke="#e0a800" stroke-width="2"/><path d="M-8 -9H8M-8 -2H8M-8 5H4" stroke="#b07f00" stroke-width="2"/></g>
+<g id="pl" opacity="0"><ellipse rx="26" ry="8" fill="#fff" stroke="#c9c2b8"/><ellipse cy="-4" rx="13" ry="7" fill="#e3612f"/><circle cx="5" cy="-9" r="4" fill="#5a9e3a"/></g>
+</g>
+</svg>
+</div>
+<figcaption>Le client ne voit que la salle. Tout ce qui se passe en cuisine reste caché, mais c'est là que le plat est préparé.</figcaption>
+</figure>
+
+<section class="panel" aria-live="polite">
+<div class="dots" id="dots" role="group" aria-label="Étapes"></div>
+<h3 id="st">Le client choisit</h3>
+<div class="blk r"><p class="who">Au restaurant</p><p id="sr"></p></div>
+<div class="blk w"><p class="who">Sur un site d'actualité</p><p id="sw"></p></div>
+<div class="nav"><button id="prev" type="button">Précédent</button><button id="next" type="button">Suivant</button></div>
+</section>
+</div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>Deux métiers, deux mondes</h2>
+<div class="sides">
+<div class="side fe">
+<h3>Le front end, c'est la salle</h3>
+<p class="tag">Tout ce que l'utilisateur voit et touche, dans son navigateur ou son appli mobile.</p>
+<ul>
+<li>Afficher les pages : textes, images, boutons, menus.</li>
+<li>Réagir aux actions : clics, formulaires, défilement.</li>
+<li>S'adapter à l'écran (ordinateur, tablette, téléphone) : le « responsive ».</li>
+<li>Envoyer les demandes au back end et afficher ses réponses.</li>
+</ul>
+<div class="chips"><span>HTML : la structure</span><span>CSS : l'apparence</span><span>JavaScript : l'interactivité</span><span>React</span><span>Vue.js</span><span>Angular</span></div>
+<p><b>Métier :</b> développeur front end.</p>
+</div>
+<div class="side be">
+<h3>Le back end, c'est la cuisine</h3>
+<p class="tag">Ce qui tourne sur les serveurs, invisible pour l'utilisateur.</p>
+<ul>
+<li>Appliquer les règles métier (un abonné lit tout, un visiteur trois articles).</li>
+<li>Stocker et lire les données dans la base de données.</li>
+<li>Gérer la sécurité : connexion, droits d'accès, protection des données.</li>
+<li>Parler aux autres systèmes : paiement, e-mails, services externes.</li>
+</ul>
+<div class="chips"><span>Java</span><span>Python</span><span>PHP</span><span>Node.js</span><span>C#</span><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span></div>
+<p><b>Métier :</b> développeur back end.</p>
+</div>
+</div>
+<div class="api">
+<b>L'API</b>
+<p style="margin:0">Le passe entre la salle et la cuisine. Le front end y dépose des demandes selon des règles précises (« l'article n° 123, s'il vous plaît ») et le back end y renvoie des réponses, souvent au format JSON : des données brutes, sans mise en page. Ni l'un ni l'autre n'a besoin de savoir comment l'autre travaille.</p>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Le petit dictionnaire</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Au restaurant</th><th>Sur le web</th><th>Exemple</th></tr></thead>
+<tbody id="dict"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>À retenir</h2>
+<div class="keys">
+<div class="key"><h3>Full stack</h3><p>Un développeur qui travaille à la fois en salle et en cuisine s'appelle un développeur full stack.</p></div>
+<div class="key"><h3>Dans la DSI</h3><p>Les développeurs front end et back end travaillent dans le pôle Études &amp; développement. Les serveurs sur lesquels tourne le back end sont gérés par le pôle Infrastructure.</p></div>
+<div class="key"><h3>Salle ou cuisine ?</h3><p>Un réflexe utile quand quelque chose ne marche pas :</p>
+<div class="bug"><div class="f">Bouton décalé, page mal affichée sur mobile : plutôt la salle.</div><div class="b">Article manquant, données fausses, accès refusé à tort : plutôt la cuisine.</div></div></div>
+</div>
+</div>
+</section>
+
+<footer class="band" style="padding-block:20px">
+<div class="wrap">Fiche d'introduction pour les stagiaires. L'image du restaurant simplifie : dans la réalité, une même page fait souvent appel à plusieurs API et plusieurs serveurs.</div>
+</footer>
+
+<script>
+{
+const S=[
+{t:"Le client choisit",r:"Le client lit le menu et choisit un plat.",w:"Vous cliquez sur le titre d'un article. Le front end, c'est-à-dire la page dans votre navigateur, réagit à votre clic.",p:[215,270],pl:0,g:[50,180,270,215]},
+{t:"Le serveur transmet la commande",r:"Le serveur note la commande et la dépose au passe, entre la salle et la cuisine.",w:"Le front end envoie une requête à l'API : « donne-moi l'article n° 123 ».",p:[500,232],pl:0,g:[335,150,215,245]},
+{t:"Le chef vérifie",r:"Le chef lit le bon et applique les règles de la maison : ce plat est-il disponible ? Le client a-t-il droit au menu du jour ?",w:"Le back end applique les règles métier et la sécurité : êtes-vous connecté ? Êtes-vous abonné ?",p:[748,248],pl:0,g:[735,140,110,268]},
+{t:"Il prend les ingrédients",r:"Le chef va chercher les ingrédients dans le frigo, puis prépare le plat.",w:"Le back end lit l'article dans la base de données : titre, texte, photos.",p:[905,186],pl:0,g:[858,128,124,284]},
+{t:"Le plat repart",r:"Le plat est posé au passe, prêt à partir en salle.",w:"Le back end renvoie la réponse par l'API, souvent au format JSON : des données brutes, sans mise en page.",p:[500,244],pl:1,g:[452,198,96,76]},
+{t:"Le client est servi",r:"Le serveur apporte le plat et le présente joliment à table.",w:"Le front end met les données en page et affiche l'article à l'écran. Tout cela a pris moins d'une seconde.",p:[240,292],pl:1,g:[50,170,380,225]}
+];
+const D=[
+["Le client","L'utilisateur","Un lecteur sur le site"],
+["La salle, le décor, le menu","Le front end, l'interface","La page d'accueil, les boutons"],
+["Le serveur et le passe","L'API","« Donne-moi l'article n° 123 »"],
+["Le bon de commande","La requête","Un clic sur un titre"],
+["Le chef et ses recettes","Le back end, la logique métier","Vérifier que le lecteur est abonné"],
+["Le frigo et la réserve","La base de données","Les articles, les comptes utilisateurs"],
+["Le plat qui sort de cuisine","La réponse, en JSON","Le titre, le texte, les photos de l'article"],
+["Le dressage à table","L'affichage par le front end","L'article mis en page à l'écran"]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+$("dict").innerHTML=D.map(r=>"<tr>"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("");
+$("dots").innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" aria-label="Étape ${i+1} : ${esc(s.t)}">${i+1}</button>`).join("");
+let cur=0;
+const show=i=>{
+cur=(i+S.length)%S.length;const s=S[cur];
+$("st").textContent=s.t;$("sr").textContent=s.r;$("sw").textContent=s.w;
+$("tok").style.transform=`translate(${s.p[0]}px,${s.p[1]}px)`;
+$("tk").setAttribute("opacity",s.pl?0:1);$("pl").setAttribute("opacity",s.pl?1:0);
+const g=$("ring");["x","y","width","height"].forEach((k,j)=>g.setAttribute(k,s.g[j]));
+document.querySelectorAll("#dots button").forEach((b,j)=>{if(j===cur)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+$("next").textContent=cur===S.length-1?"Recommencer":"Suivant";
+};
+$("dots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
+$("prev").addEventListener("click",()=>show(cur-1));
+$("next").addEventListener("click",()=>show(cur+1));
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1)});
+show(0);
+}
+</script>
+</body>
+</html>
